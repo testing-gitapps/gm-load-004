@@ -1,0 +1,23 @@
+name: sdlc-review
+on:
+  workflow_dispatch:
+    inputs:
+      pr:
+        required: true
+      event:
+        required: true
+      body:
+        required: true
+permissions:
+  contents: read
+  pull-requests: write
+jobs:
+  review:
+    runs-on: ubuntu-latest
+    steps:
+      - env:
+          GH_TOKEN: ${{ github.token }}
+          PR: ${{ inputs.pr }}
+          EVENT: ${{ inputs.event }}
+          BODY: ${{ inputs.body }}
+        run: gh pr review "$PR" --repo "$GITHUB_REPOSITORY" "--$EVENT" --body "$BODY"
